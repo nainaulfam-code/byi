@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aabir ke liye</title>
+<meta name="claude:search" content="A password-protected farewell letter, read page by page with Back and Next buttons. Black and white design with serif type.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#000;--fg:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Cormorant Garamond",Georgia,serif}
+main{min-height:100%;max-width:36rem;margin:auto;padding:2rem 1.5rem;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+h1{font-style:italic;font-weight:500;font-size:3rem;margin:0 0 1.5rem}
+#lock{margin:auto;text-align:center}
+input,button{font:inherit;font-size:1.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--fg);padding:.6rem 1.4rem}
+input{width:100%;text-align:center;margin-bottom:.8rem}
+button{cursor:pointer}
+button:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+button:disabled{opacity:.25;cursor:default}
+#book{flex:1;display:flex;flex-direction:column}
+#text{margin:auto 0;padding:2rem 0;font-size:1.6rem;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+</style>
+</head>
+<body>
+<main>
+<section id="lock">
+<h1>hehe</h1>
+<input id="pw" type="password" inputmode="numeric" placeholder="Password" aria-label="Password">
+<button id="open">Kholein</button>
+<p id="err" role="alert"></p>
+</section>
+<section id="gate" hidden style="margin:auto;text-align:center">
+<p style="font-size:1.8rem">if you love me tu hi enter kro</p>
+<input id="pw2" type="password" placeholder="Password" aria-label="Dusra password">
+<button id="back2">Back</button> <button id="open2">Next</button>
+<p id="err2" role="alert"></p>
+</section>
+<section id="book" hidden>
+<div id="text" aria-live="polite"></div>
+<nav><button id="back">Back</button><span id="num"></span><button id="next">Next</button></nav>
+</section>
+</main>
+<script>
+const pages=[
+`Meowww...
+I don't know kya bolo jo b bolo gy apny konsa parhna but hope so ye parhlo ....
+I want to say you thanks , thanks for the love , memories. I don't regret loving you.`,
+`I gave you the best of me even when I was falling apart I tried harder then u will ever know ..
+BUT love isnnt always enough to make someone stay ....
+so im letting you go , not bcz i stopped loving you its just waiting for you hurts more than losing u ..`,
+`bhot kuch ha bolny ko pr im done with the ignoring game its so insulting for me ..
+
+i still remember the little moments every thing we shared every smile sb sb or bus usy liye har din manaya apko but .... faida ni hua kbi ni soucha ta ye sb moment mere liye bus memories bn jai gy jo me miss kro gy humehsa.
+
+i swear me likh ry ho or bol ry ho tu mere awaz kamp ry ha itna drd ha mujhe apsy dor hony ka`,
+`i know i was wrong , pr kya hum bth k bt ni kr skty ty ?
+yes i was wrong aabir but kya meny kbi asa kuch ni kia k ye chezy bhol jaty hum ?
+
+me manti ho k me ghlt ty pr kya itny mafiyo k bd b me ye deserve krty ho k pori zindagi apky bgair rho ?`,
+`mujhe btaty me kha ghlt ho i was willing to change myself.
+
+And aabir what if jis chez ki saza mil ry mujhe wo bus ek ghlt fehmi hopi ?
+khair ..`,
+`ab bhot agy chli gy ha chezy pr khi b note krlo ek din regret hoga apko ...
+apko realise hoga k i gen1ly had purest intentions withyou ...
+
+kbi b mera jsy pyr krni wli ni mili gy i swear pyri mil jai gy pr mere trha caring ni mili gy likh  lo khi b apko zaror feel hogy ye bt`,
+`i never let anyone touch myself pr jb pehly bar apka hath pkra ta club me i lost myself , pehly bar jb galy lgya ta bhol gy ty apny sb boundries or apko apna sb smj lia ta .....
+
+or pta ye sb bhot acha lgta ta mujhe or ab sb sy bura`,
+`"jb pta ha me use kr rha ho tu ku ary ha bar bar"
+
+apky lafz ha pr pagal ty me ye smj bthy k shyd pyar sy bola rhy pr i guess that was just lust sorry but .....
+
+apky pass jo lrki aty ty wo pyr krty ty isly aty ty or wo b yehi smjty ty k ye sb pyr me hota ha srf wrna jisy pyr ni krty usky sth ye sb krna for me bhot ajeb kbi na ho.`,
+`har baar khty ty naina ab ni ab ni pr prh ap bus ek bar kehty ty or me ty okiee i know me b involve ty Zada mere ghlti but mujhe tu pyr t nah or yehi smjty ty k sb tek hojai ga ....`,
+`me sach me asy lrki ni ty pr bus pyar k liye apko wps lany k liye apky sth life guzrny k liye sb kia , kbi souchna agr koi lrki is had tk ja skty tu wo kitna pyr krty hogy apsy.`,
+`jo hua bhol jao gy me pr aabir me is sb k liye maf ni kro gy , souchna ek bar what u did to me , byshk mere khud ayty marzi ty mere pr mujhe ni ta pta k is sb k bd b kuch ni  tek hoga .`,
+`isy Zada likho gy tu prho gy ni
+
+jnty ho k chez bhtr hogy ha hum dost bn k achy sy bt kr ry pr mere bus hogy ha
+me isy Zada khud ko hurt ni kr skty im sorry .`,
+`insta me new years ki reel dekh k pagl hogy ho koi expectation ni rkhna chty me isly new year sy pehly hi apko bye bolna chty  , i really wished k ap wpas ajao har chez itny mazy sy hojai gy , best hojai gy , pr ap ni ana chty ,,`,
+`souchna wsy pr shyd late hoorha ab pr shyd me wait kr ry ho 1 January ko k koi ay or boly sb bhol jty or tek krlyty sb pr delusion ki dunia sy bhr aa jana chye shyd ....`,
+`uff okie soo i love you i miss you , ummmmmmmahhhh my honey bunny . khush rho humesha
+i am moving on
+
+ALLAH HAFIZ`,
+`meny kha baz ana ha, agr idr tk agy ho tu tora tu pyr hoga apky dil me mere liye
+aabir souch lo sb ek bar shyd yhi bhtr ho hum dono k liye sb tek krna hi bhtr ho shyd ....`,
+`pta ab mera b dil ni krta lamby mes ka uth sa gya h mera dil wo naina jo mar ry ty ab tek hogy ha pr me ni chty k hum sb khtm kry me ni chty kuch khtm ho aabir hum bhot agay agy ha bhot agy please souch lo is bry me`,
+`kal apny mazk kia ta i swear me roi ty mere sy brdsht hota apko kuch b ho
+aabir tek krna chor dyny sy zada bhtr hota ha sometimes .... think abt it pls
+hum kitny hoty ty aabir itny mazy sy rhty ty pyr krty rhty ty enjoy krty ty life
+plese sb tek krlyty ha wps jty ha kasam sy no one will love us like we love each other i swearr`,
+`apki rameesha bhot pyr krty apsy bhot miss krty apko par ab rameesha b tu insan ha nah
+wo  kb tk khud ko use hony dy "according to u k ap use kr ry mere liye tu wo pyr ha humra"`,
+`kb tk me or khud ko hurt krny do daily hory ab ni hot mere sy ya tu sb tek krna mujhe ya tu bus move on krna
+mt hony dy move on koi nakhry ni kro gy koi tany ni higy bus ek message or sb tek hojai ga sb pehly jsa hojai ga sb bhtren hojai ga aabir  mt laa ego please mt la egoo tu pori duniya ghom ly aabir me ach keh ry tu miss kry ga mujhe tu miss kry ga humy asa rels dobra kbi ni bny ga i swearrr hum bhot achy ty aabir`,
+`i will wait for you 1 january sy pehly
+after that me move on krjao gy
+
+mera Aabir bn k dekh chezo ko wo aabir jo mere sy pyr krta ha plese wo bn k dek ek bar sb tek hoja
+
+sach keh ry jb sb tek hoga tu b khush hojai ga or ye bt tu jnta ha achy sy ek bar try krly`,
+`itny arsy sy mana ry ho ye last haa aabir isky bd me kbi b ni ao gy kbi b ni please mt jny dy nah
+please mt kr khtm chezyy please mere jannn please jannn
+bus ek message krdy hum sb bhol k is saal ka next year sy jsy ty wsy rhty bhot pyr sy laad sy aabir bus ek bar souch wo sb kitna acha ta sb mt khtm hony dy please`,
+`is bar kuch tek ni hua tu me b move on kr jao gy jo k me ni chty aaabir hum bhot achy sy reh skty i swaer dekh ly chezy ko plese ek bar
+
+rels me chances dyny hoty ha rels ni khtm krty ek bar chance dydy pleasee ...`,
+`i love you sooo muchhh
+
+waiting till 11.59 31 december na tek krna hua tu bus koi b ek messge bhej dyna will be waiting byeee or agr sb tek hogya tu milty ha prh 1st january ko porany aabir rameesha bn k jo bhot khush ty ..
+byeeeeee`];
+const $=id=>document.getElementById(id);
+let i=0;
+function show(){$('text').textContent=pages[i];$('num').textContent=(i+1)+' / '+pages.length;$('back').disabled=i===0;$('next').disabled=i===pages.length-1;scrollTo(0,0)}
+function unlock(){if($('pw').value.trim()==='2025'){$('lock').hidden=true;$('book').hidden=false;show()}else $('err').textContent='Ghalat password, dobara koshish karein.'}
+$('open').onclick=unlock;
+$('pw').onkeydown=e=>{if(e.key==='Enter')unlock()};
+$('back').onclick=()=>{i--;show()};
+let ok=false;
+function gate(on){$('gate').hidden=!on;$('book').hidden=on}
+$('next').onclick=()=>{if(i===14&&!ok){gate(true);return}i++;show()};
+$('back2').onclick=()=>gate(false);
+$('open2').onclick=()=>{if($('pw2').value.trim().toLowerCase()==='love u'){ok=true;gate(false);i++;show()}else $('err2').textContent='Ghalat password, dobara koshish karein.'};
+$('pw2').onkeydown=e=>{if(e.key==='Enter')$('open2').onclick()};
+</script>
+</body>
+</html>
